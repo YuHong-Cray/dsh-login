@@ -247,35 +247,11 @@ export function loginPage(options: LoginPageOptions = {}): string {
       btn.classList.toggle('loading', busy);
       btn.disabled = busy;
     }
-    // A small branded "opening" screen for the pre-opened window.
-    const OPENING_HTML =
-      '<!doctype html><html><head><meta charset="utf-8"><title>正在打开…</title>' +
-      '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;' +
-      'background:#0b0e14;color:#9aa4b8;font:14px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}' +
-      '.w{display:flex;align-items:center;gap:10px}' +
-      '.s{width:16px;height:16px;border:2px solid rgba(255,255,255,.18);border-top-color:#5b8cff;' +
-      'border-radius:50%;animation:sp .7s linear infinite}' +
-      '@keyframes sp{to{transform:rotate(360deg)}}</style></head>' +
-      '<body><div class="w"><span class="s"></span>正在打开…</div></body></html>';
-    // Pre-open a window DURING the user gesture and hand back a handle. The
-    // cross-port handoff target is navigated there after the (possibly slow,
-    // 30s~2min provisioning) fetch: a window.open() called after that await
-    // would be rejected by the popup blocker.
-    function openPlaceholder() {
-      let pop = null;
-      try { pop = window.open('', '_blank'); } catch (e) { pop = null; }
-      if (pop) {
-        try { pop.document.open(); pop.document.write(OPENING_HTML); pop.document.close(); } catch (e) {}
-      }
-      return pop;
-    }
     async function post(form, btn, url) {
       const data = Object.fromEntries(new FormData(form).entries());
       setBusy(btn, true);
       const label = btn.querySelector('.label');
       const origLabel = label ? label.textContent : btn.textContent;
-      const pop = openPlaceholder();
-      const closePop = () => { try { if (pop) pop.close(); } catch (e) {} };
       // A regular user's first login blocks on server-side provisioning
       // (30s~2min). Say so after 8s so a slow answer is not silent.
       const waitHint = setTimeout(() => {
@@ -297,7 +273,6 @@ export function loginPage(options: LoginPageOptions = {}): string {
         if (res.status === 200 && body !== null && body.ok === true && body.pending === true) {
           // Registration succeeded, but the account waits for an administrator:
           // no session was issued, so stay on the page and say so.
-          closePop();
           showAlert('ok', typeof body.message === 'string' ? body.message : '注册成功，请等待管理员审批');
           activate('login');
           return;
@@ -310,23 +285,18 @@ export function loginPage(options: LoginPageOptions = {}): string {
             (target.hostname !== window.location.hostname || target.port !== window.location.port);
           if (crossOrigin) {
             // A regular user lands on their own instance on another port.
-            // Navigate THIS tab to the instance and close the pre-opened
-            // placeholder, so no stale window is left behind for the user.
-            closePop();
+            // Navigate THIS tab to the instance so no extra window is opened.
             window.location.replace(loc);
             return;
           }
-          closePop();
           window.location.replace(loc || (NEXT || '/'));
           return;
         }
-        closePop();
         const msg = body !== null && typeof body.error === 'string'
           ? body.error
           : '请求失败（' + res.status + '）';
         showAlert('error', msg);
       } catch (e) {
-        closePop();
         showAlert('error', '网络错误，请确认连接后重试。');
       } finally {
         clearTimeout(waitHint);

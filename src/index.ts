@@ -122,6 +122,20 @@ const AUTH_PREFIX = '/dsh-login/'
 const LOGIN_PATH = '/dsh-login/login'
 const REGISTER_PATH = '/dsh-login/register'
 const LOGOUT_PATH = '/dsh-login/logout'
+// Page served on logout: close the calling window when the browser permits it,
+// otherwise fall back to the login page so the user can sign in again.
+const LOGOUT_CLOSING_HTML =
+  '<!doctype html><html><head><meta charset="utf-8"><title>已退出登录</title>' +
+  '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;'
+  'background:#0b0e14;color:#9aa4b8;font:14px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}' +
+  '.w{text-align:center}button{margin-top:16px;padding:8px 18px;border:none;border-radius:8px;'
+  'background:#5b8cff;color:#fff;font:inherit;cursor:pointer}</style></head>' +
+  '<body><div class="w"><div>已退出登录</div>' +
+  '<button id="again" type="button">重新登录</button>' +
+  '<script>(function(){try{window.close();}catch(e){}' +
+  'setTimeout(function(){var b=document.getElementById("again");if(b)b.style.display=window.closed?"none":"inline-block";},350);' +
+  'document.getElementById("again").onclick=function(){window.location.replace(' + JSON.stringify('/dsh-login/login') + ');};' +
+  '})();</script></div></body></html>'
 const STATE_PATH = '/dsh-login/state'
 const HEALTH_PATH = '/dsh-login/health'
 const ACCOUNT_PATH = '/dsh-login/account'
@@ -1555,8 +1569,11 @@ async function mountGate(ctx: Context, rowConfig: Config = {}): Promise<void> {
         cookies.push(clearCookieHeader(innerCookieName(instanceAuthority(host, port))))
         cleared += 1
       }
-      res.writeHead(302, { location: ERRORS.logoutRedirect, 'set-cookie': cookies, 'cache-control': 'no-store' })
-      res.end()
+      // Close the calling window after logout instead of leaving a stale login
+      // page. `window.close()` only closes a window the script opened; when it
+      // cannot (a manually-opened tab), fall back to the login page.
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'set-cookie': cookies, 'cache-control': 'no-store' })
+      res.end(LOGOUT_CLOSING_HTML)
       return
     }
     if (path === ACCOUNT_PATH && req.method === 'GET') {

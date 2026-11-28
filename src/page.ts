@@ -309,16 +309,11 @@ export function loginPage(options: LoginPageOptions = {}): string {
           const crossOrigin = target !== null &&
             (target.hostname !== window.location.hostname || target.port !== window.location.port);
           if (crossOrigin) {
-            // A regular user lands on their own instance on another port:
-            // send the pre-opened window there (a NEW WINDOW), keeping this
-            // tab on the hub so the account can be switched back.
-            if (pop) {
-              try { pop.location.href = loc; }
-              catch (e) { closePop(); window.location.replace(loc); return; }
-              showAlert('ok', '已在新窗口打开独立环境。当前页面保留；需要时用「退出登录」切换账号。');
-              return;
-            }
-            window.location.replace(loc); // placeholder blocked: same tab
+            // A regular user lands on their own instance on another port.
+            // Navigate THIS tab to the instance and close the pre-opened
+            // placeholder, so no stale window is left behind for the user.
+            closePop();
+            window.location.replace(loc);
             return;
           }
           closePop();

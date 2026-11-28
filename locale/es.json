@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Puerta de inicio de sesión",
+    "description": "Registro e inicio de sesión con un almacén de cuentas SQLite integrado (o una tabla MySQL opcional). La primera ejecución despliega el almacén local y pide la cuenta de administrador; si el inicio de sesión del administrador no funciona, la aplicación se sirve sin la puerta."
+  }
+}

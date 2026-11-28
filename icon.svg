@@ -1,0 +1,24 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="flower-g" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6d9bff"/><stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <g id="petal">
+      <ellipse cx="18" cy="9.5" rx="3.3" ry="6.3" fill="url(#flower-g)"/>
+    </g>
+  </defs>
+  <use href="#petal" transform="rotate(0 18 18)"/>
+  <use href="#petal" transform="rotate(30 18 18)"/>
+  <use href="#petal" transform="rotate(60 18 18)"/>
+  <use href="#petal" transform="rotate(90 18 18)"/>
+  <use href="#petal" transform="rotate(120 18 18)"/>
+  <use href="#petal" transform="rotate(150 18 18)"/>
+  <use href="#petal" transform="rotate(180 18 18)"/>
+  <use href="#petal" transform="rotate(210 18 18)"/>
+  <use href="#petal" transform="rotate(240 18 18)"/>
+  <use href="#petal" transform="rotate(270 18 18)"/>
+  <use href="#petal" transform="rotate(300 18 18)"/>
+  <use href="#petal" transform="rotate(330 18 18)"/>
+  <circle cx="18" cy="18" r="2.8" fill="#0f1115"/>
+  <circle cx="18" cy="18" r="1.1" fill="#6d9bff"/>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Anmeldeportal",
+    "description": "Registrierung und Anmeldung über einen eingebauten SQLite-Kontospeicher (oder optional eine MySQL-Tabelle). Der erste Start richtet den lokalen Speicher ein und fordert das Administratorkonto an; scheitert die Administratoranmeldung, wird die App ohne das Portal ausgeliefert."
+  }
+}

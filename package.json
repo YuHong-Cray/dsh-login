@@ -1,36 +1,56 @@
 {
-  "name": "dsh-login",
-  "version": "0.1.0",
-  "description": "Login gate for the DeepSeek Harness Web GUI — self-service register + login, backed by a built-in SQLite account store (or an optional MySQL table), plus per-user instance handoff",
-  "type": "module",
-  "main": "index.js",
-  "license": "MIT",
-  "files": [
-    "index.js",
-    "lib",
-    "bin",
-    "cordis.patch.yml",
-    "README.md"
-  ],
-  "scripts": {
-    "verify": "node bin/verify.mjs",
-    "test": "node --test test/"
+  "name": "@deepseek-ai/dsh-login",
+  "description": "Experimental login gate for the Web GUI: self-service register and login backed by a built-in SQLite account store (or an optional MySQL table), per-user instance handoff, automatic local-store deployment on first run, and a fallback to serving without the gate when the administrator login cannot work",
+  "version": "0.2.2-rc.2",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
   },
-  "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "deepseek-harness",
-    "login",
-    "registration",
-    "authentication",
-    "sqlite",
-    "mysql",
-    "web-ui"
-  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/experimental/login"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
   "exports": {
-    ".": "./index.js",
-    "./client": "./lib/client.js",
-    "./package.json": "./package.json"
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./client": "./src/client.js"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "optionalDependencies": {
+    "mysql2": "^3.24.4"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/dsh-credentials": "workspace:*",
+    "@deepseek-ai/dsh-host-webserver": "workspace:*"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/dsh-credentials": "workspace:*",
+    "@deepseek-ai/dsh-host-webserver": "workspace:*",
+    "@types/node": "^22.20.1",
+    "mysql2": "^3.24.4"
   },
   "dsh": {
     "bundle": {

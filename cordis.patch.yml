@@ -1,11 +1,24 @@
-# dsh-login bundle patch — applied when the profile lists dsh-login in
-# dsh.profile.bundles. Mounts the DB-backed login gate over the Web server.
+# dsh-login bundle patch — mounts the account-backed login gate over the Web
+# server, AFTER every row it depends on.
 #
-# This plugin owns user authentication (register/login verified against the
-# configured MySQL dsh-login table). Network binding (0.0.0.0) and the index
-# polyfills stay with dsh-lan-access. Deployment settings (database connection,
-# CIDR allowlist, session lifetime) live in $DSH_HOME/dsh-login.json.
+# Row ORDER is load-bearing: the composition is one flat list whose entries act
+# in order, and an `insert` patch appends, so a patch issued before the row it
+# needs would report "entry not found". `dsh.profile.bundles` therefore lists
+# this bundle after `@deepseek-ai/dsh-base` and `@deepseek-ai/dsh-web-app` (which
+# insert the tools, services, and web rows), after `@deepseek-ai/dsh-lan-access`
+# (which inserts `webserver`), and after `@deepseek-ai/dsh-remote-development`
+# and `@deepseek-ai/dsh-ttot-chat`.
+#
+# This plugin owns authentication (register/login verified against the account
+# store configured in `$DSH_HOME/dsh-login.json`); the bind address and the
+# index polyfills stay with `@deepseek-ai/dsh-lan-access`.
+#
+# A missing `dsh-login.json` is not an error: the gate writes a default config
+# whose account store is a SQLite file in the Harness home, creates it, and
+# sends the first visitor to the register page to create the administrator
+# account. When the administrator login cannot work, the gate disables itself
+# and the app is served without it (`disableFallback: true` keeps the gate).
 - insert:
     - id: db-login
-      name: dsh-login
+      name: '@deepseek-ai/dsh-login'
       inject: [webServer, credentials]

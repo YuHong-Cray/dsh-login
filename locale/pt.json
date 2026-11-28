@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Portão de login",
+    "description": "Cadastro e login com uma base de contas SQLite integrada (ou uma tabela MySQL opcional). A primeira execução implanta a base local e solicita a conta de administrador; quando o login do administrador não funciona, o aplicativo é servido sem o portão."
+  }
+}

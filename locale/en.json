@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Login gate",
+    "description": "Register and sign in through a built-in SQLite account store (or an optional MySQL table). A first run deploys the local store and asks for the administrator account; when the administrator login cannot work, the app is served without the gate."
+  }
+}

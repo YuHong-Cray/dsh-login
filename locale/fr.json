@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Portail de connexion",
+    "description": "Inscription et connexion via un magasin de comptes SQLite intégré (ou une table MySQL optionnelle). Le premier lancement déploie le magasin local et demande le compte administrateur ; si la connexion administrateur échoue, l’application est servie sans le portail."
+  }
+}

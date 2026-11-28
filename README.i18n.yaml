@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/login/README.md
+/:
+  en: ac87c335ba1463ec
+  zh: eb1de7e018f5dc07
+/deepseek-ai-dsh-login:
+  en: 3a377325238eef56
+  zh: 5fa6df96ed9ec31f
+/deepseek-ai-dsh-login/summary:
+  en: 00c906def5873b95
+  zh: 3d8b20266034989a
+/deepseek-ai-dsh-login/table-of-contents:
+  en: 932598c5c28aa937
+  zh: 02196c7bba6b8560
+/deepseek-ai-dsh-login/use-this-package:
+  en: e37367c02173e2e4
+  zh: bedba43fc347009d
+/deepseek-ai-dsh-login/use-this-package/configuration:
+  en: fa4f15ecf1d3a105
+  zh: 7e88cadbbbbb93d3
+/deepseek-ai-dsh-login/use-this-package/what-you-get:
+  en: 6390dd3b7481de55
+  zh: 4351c73b45b92264
+/deepseek-ai-dsh-login/understand-the-implementation:
+  en: 383a09c2edc9f9ab
+  zh: 964810152dac50c0
+/deepseek-ai-dsh-login/understand-the-implementation/dev-note:
+  en: c28bd10ad52b4281
+  zh: 48bfc0dbb79a9f34
+/deepseek-ai-dsh-login/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-login/model-experience/login-gate:
+  en: ed3dc9f1f6e9deb0
+  zh: 5859bc831e852cbe
+/deepseek-ai-dsh-login/model-experience/login-gate/what-the-model-sees:
+  en: ead619bd07919ba6
+  zh: fda31c699d4acece
+/deepseek-ai-dsh-login/model-experience/login-gate/token-effect:
+  en: 4d14cd4365e46962
+  zh: 3e1408b0352c39d5
+/deepseek-ai-dsh-login/model-experience/login-gate/kv-cache-effect:
+  en: 7f07d70abed3edb4
+  zh: c7dd159f7574a049
+/deepseek-ai-dsh-login/known-limitations-and-deferred-work:
+  en: 0ac92408749d69b6
+  zh: aaa5e1a87e056713
